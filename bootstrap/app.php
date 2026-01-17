@@ -11,7 +11,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Register Module 1 (UP) middleware aliases
+        $middleware->alias([
+            'account.active' => \App\Modules\Module1_UP\Middleware\EnsureAccountActive::class,
+            'password.changed' => \App\Modules\Module1_UP\Middleware\EnsurePasswordChanged::class,
+            'manager' => \App\Modules\Module1_UP\Middleware\EnsureManager::class,
+            'prevent.back' => \App\Modules\Module1_UP\Middleware\PreventBackHistory::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
