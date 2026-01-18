@@ -50,7 +50,7 @@
 
             <div class="mt-3">
                 <x-input-label for="Semester" :value="__('Current Semester')" />
-                <x-text-input id="Semester" class="block mt-1 w-full" type="text" name="Semester" :value="old('Semester')" placeholder="e.g., Semester 3" />
+                <x-text-input id="Semester" class="block mt-1 w-full" type="number" name="Semester" :value="old('Semester')" placeholder="e.g., 3" min="1" max="20" />
                 <x-input-error :messages="$errors->get('Semester')" class="mt-2" />
             </div>
         </div>
@@ -66,14 +66,14 @@
             </div>
 
             <div class="mt-3">
-                <x-input-label for="Expertise" :value="__('Area of Expertise')" />
+                <x-input-label for="Expertise" :value="__('Area of Expertise (optional)')" />
                 <x-text-input id="Expertise" class="block mt-1 w-full" type="text" name="Expertise" :value="old('Expertise')" placeholder="e.g., Software Engineering" />
                 <x-input-error :messages="$errors->get('Expertise')" class="mt-2" />
             </div>
 
             <div class="mt-3">
-                <x-input-label for="Role" :value="__('Academic Role')" />
-                <x-text-input id="Role" class="block mt-1 w-full" type="text" name="Role" :value="old('Role')" placeholder="e.g., Senior Lecturer" />
+                <x-input-label for="Role" :value="__('Academic Role (optional)')" />
+                <x-text-input id="Role" class="block mt-1 w-full" type="text" name="Role" :value="old('Role')" placeholder="e.g., Examiner, Lecturer" />
                 <x-input-error :messages="$errors->get('Role')" class="mt-2" />
             </div>
         </div>

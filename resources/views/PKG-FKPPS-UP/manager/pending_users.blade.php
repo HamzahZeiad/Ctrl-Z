@@ -65,8 +65,8 @@
                                                         <div><strong>Semester:</strong> {{ $pendingUser->roleProfile->Semester }}</div>
                                                     @elseif($pendingUser->isLecturer())
                                                         <div><strong>Staff ID:</strong> {{ $pendingUser->roleProfile->StaffID }}</div>
-                                                        <div><strong>Expertise:</strong> {{ $pendingUser->roleProfile->Expertise }}</div>
-                                                        <div><strong>Role:</strong> {{ $pendingUser->roleProfile->Role }}</div>
+                                                        <div><strong>Expertise:</strong> {{ $pendingUser->roleProfile->Expertise ?? 'Not specified' }}</div>
+                                                        <div><strong>Role:</strong> {{ $pendingUser->roleProfile->Role ?? 'Not specified' }}</div>
                                                     @endif
                                                 @else
                                                     <span class="text-brand">No additional info</span>

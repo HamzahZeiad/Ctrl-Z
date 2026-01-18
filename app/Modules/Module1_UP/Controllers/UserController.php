@@ -87,21 +87,21 @@ class UserController extends Controller
     public function register(Request $request)
     {
         $rules = [
-            'Username' => ['required', 'string', 'max:255', 'unique:users,Username'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'Username' => ['required', 'string', 'max:50', 'unique:users,Username'],
+            'email' => ['required', 'string', 'email', 'max:100', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::defaults()],
             'UserRole' => ['required', 'in:Student,Lecturer'],
         ];
 
-        // Role-specific validation
+        // Role-specific validation (matching Data Dictionary)
         if ($request->UserRole === 'Student') {
-            $rules['MatricID'] = ['nullable', 'string', 'max:20', 'unique:students,MatricID'];
-            $rules['Program'] = ['required', 'string', 'max:255'];
-            $rules['Semester'] = ['required', 'string', 'max:50'];
+            $rules['MatricID'] = ['nullable', 'string', 'max:10', 'unique:students,MatricID'];
+            $rules['Program'] = ['required', 'string', 'max:50'];
+            $rules['Semester'] = ['required', 'integer', 'min:1', 'max:20'];
         } elseif ($request->UserRole === 'Lecturer') {
-            $rules['StaffID'] = ['nullable', 'string', 'max:20', 'unique:lecturers,StaffID'];
-            $rules['Expertise'] = ['required', 'string', 'max:255'];
-            $rules['Role'] = ['required', 'string', 'max:255'];
+            $rules['StaffID'] = ['nullable', 'string', 'max:10', 'unique:lecturers,StaffID'];
+            $rules['Expertise'] = ['nullable', 'string', 'max:100'];
+            $rules['Role'] = ['nullable', 'string', 'max:20'];
         }
 
         $validated = $request->validate($rules);

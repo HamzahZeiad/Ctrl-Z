@@ -42,6 +42,13 @@ class studentModel extends Model
     ];
 
     /**
+     * The attributes that should be cast.
+     */
+    protected $casts = [
+        'Semester' => 'integer',
+    ];
+
+    /**
      * Get the user that owns the student profile
      */
     public function user()

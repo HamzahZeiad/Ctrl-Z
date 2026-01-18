@@ -113,7 +113,7 @@ class User extends Authenticatable
      */
     public function student()
     {
-        return $this->hasOne(\App\Modules\Module1_UP\Models\studentModel::class, 'UserID', 'UserID');
+        return $this->hasOne(\App\Models\UP\studentModel::class, 'UserID', 'UserID');
     }
 
     /**
@@ -121,7 +121,7 @@ class User extends Authenticatable
      */
     public function lecturer()
     {
-        return $this->hasOne(\App\Modules\Module1_UP\Models\lecturerModel::class, 'UserID', 'UserID');
+        return $this->hasOne(\App\Models\UP\lecturerModel::class, 'UserID', 'UserID');
     }
 
     /**
@@ -129,7 +129,7 @@ class User extends Authenticatable
      */
     public function manager()
     {
-        return $this->hasOne(\App\Modules\Module1_UP\Models\managerModel::class, 'UserID', 'UserID');
+        return $this->hasOne(\App\Models\UP\managerModel::class, 'UserID', 'UserID');
     }
 
     /**

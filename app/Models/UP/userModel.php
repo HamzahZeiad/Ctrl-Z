@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Module1_UP\Models;
+namespace App\Models\UP;
 
 use App\Models\User;
 

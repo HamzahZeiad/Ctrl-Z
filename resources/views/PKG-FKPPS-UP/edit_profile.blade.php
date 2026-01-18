@@ -68,7 +68,7 @@
                                     <!-- Semester (editable) -->
                                     <div>
                                         <x-input-label for="Semester" :value="__('Semester')" />
-                                        <x-text-input id="Semester" class="block mt-1 w-full" type="text" name="Semester" :value="old('Semester', $roleProfile->Semester)" required />
+                                        <x-text-input id="Semester" class="block mt-1 w-full" type="number" name="Semester" :value="old('Semester', $roleProfile->Semester)" required min="1" max="20" />
                                         <x-input-error :messages="$errors->get('Semester')" class="mt-2" />
                                     </div>
                                 </div>
@@ -83,15 +83,15 @@
 
                                     <!-- Expertise (editable) -->
                                     <div>
-                                        <x-input-label for="Expertise" :value="__('Expertise')" />
-                                        <x-text-input id="Expertise" class="block mt-1 w-full" type="text" name="Expertise" :value="old('Expertise', $roleProfile->Expertise)" required />
+                                        <x-input-label for="Expertise" :value="__('Expertise (optional)')" />
+                                        <x-text-input id="Expertise" class="block mt-1 w-full" type="text" name="Expertise" :value="old('Expertise', $roleProfile->Expertise)" />
                                         <x-input-error :messages="$errors->get('Expertise')" class="mt-2" />
                                     </div>
 
                                     <!-- Role (editable) -->
                                     <div>
-                                        <x-input-label for="Role" :value="__('Academic Role')" />
-                                        <x-text-input id="Role" class="block mt-1 w-full" type="text" name="Role" :value="old('Role', $roleProfile->Role)" required />
+                                        <x-input-label for="Role" :value="__('Academic Role (optional)')" />
+                                        <x-text-input id="Role" class="block mt-1 w-full" type="text" name="Role" :value="old('Role', $roleProfile->Role)" />
                                         <x-input-error :messages="$errors->get('Role')" class="mt-2" />
                                     </div>
                                 </div>

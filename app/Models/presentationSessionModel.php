@@ -42,7 +42,6 @@ class presentationSessionModel extends Model
         'EndTime',
         'SessionType',
         'Status',
-        'Duration',
     ];
 
     /**
@@ -52,7 +51,6 @@ class presentationSessionModel extends Model
         'SessionDate' => 'date',
         'StartTime' => 'datetime:H:i',
         'EndTime' => 'datetime:H:i',
-        'Duration' => 'integer',
     ];
 
     /**

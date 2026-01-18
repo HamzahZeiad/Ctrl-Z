@@ -94,11 +94,11 @@
                                 </div>
                                 <div>
                                     <label class="text-sm font-medium text-brand">Expertise</label>
-                                    <p class="text-lg text-brand-dark">{{ $roleProfile->Expertise }}</p>
+                                    <p class="text-lg text-brand-dark">{{ $roleProfile->Expertise ?? 'Not specified' }}</p>
                                 </div>
                                 <div>
                                     <label class="text-sm font-medium text-brand">Academic Role</label>
-                                    <p class="text-lg text-brand-dark">{{ $roleProfile->Role }}</p>
+                                    <p class="text-lg text-brand-dark">{{ $roleProfile->Role ?? 'Not specified' }}</p>
                                 </div>
                             </div>
                         @elseif($user->isManager())
